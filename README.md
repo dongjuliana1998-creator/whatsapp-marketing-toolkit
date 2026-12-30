@@ -2,9 +2,17 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[Open the toolkit online](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/)** · **[Download the free toolkit](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.3 · [MIT](LICENSE)
+**[Open the toolkit online](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/)** · **[Download the free toolkit](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.5 · [MIT](LICENSE)
 
 Clean a phone list, create WhatsApp links and QR codes, compare BSP quotes and measure ad ROI. All 16 tools run in a browser without a login, API key or installation.
+
+## Guides and product directory · Chinese
+
+[16 worked examples](docs/README.md) · [7 software categories](awesome-whatsapp-tools/README.md) · [Compare integration paths](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/research/whatsapp-api/access/index.md)
+
+Start with a task. Compare fixed fees and message charges, check an import list or trace a referral. Examples use test data. The directory is maintained by a SaleSmartly contributor.
+
+[WhatsApp BSP quote comparison calculator](docs/whatsapp-bsp-pricing-calculator.md) · [WhatsApp contact list cleaner for Excel](docs/whatsapp-contact-list-cleaner.md) · [WhatsApp Webhook JSON parser](docs/whatsapp-webhook-parser.md)
 
 ## Embed any of the 16 tools
 
@@ -81,3 +89,6 @@ Each tool has its own shareable URL. After editing [site.js](site.js), run `node
 [Catalog](catalog.js) · [Calculations](planners.js) · `node tests/planners.cjs` · `node tests/pages.cjs`
 
 `node tests/embed.cjs`
+
+
+V1.4 · Guides / V1.5 · Directory · `node tests/guides.cjs`

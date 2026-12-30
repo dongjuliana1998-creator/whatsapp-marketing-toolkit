@@ -2,9 +2,17 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[在线使用工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/)** · **[免费下载 16 个工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.3 · [MIT 许可](LICENSE)
+**[在线使用工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/)** · **[免费下载 16 个工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.5 · [MIT 许可](LICENSE)
 
 外贸和跨境电商团队可以用这套工具清洗 Excel 号码、生成 WhatsApp 聊天链接和二维码、比较 BSP 报价、安排跨时区群发，并复盘广告 ROI。16 个工具都能离线使用，无需注册、安装软件或填写 API 密钥。
+
+## 使用指南与选型目录
+
+[16 份操作指南](docs/README.md) · [7 类产品与开发资源](awesome-whatsapp-tools/README.md) · [API 接入决策](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/research/whatsapp-api/access/index.md)
+
+先用示例复算价格、复核 Excel 名单或检查广告来源，再按同一任务比较候选平台。目录由 SaleSmartly 团队成员维护，算例仅作演示。
+
+[WhatsApp BSP 报价对比计算器](docs/whatsapp-bsp-pricing-calculator.md) · [WhatsApp Excel 客户名单清洗器](docs/whatsapp-contact-list-cleaner.md) · [WhatsApp Webhook 可视化解析器](docs/whatsapp-webhook-parser.md)
 
 ## 把任意一款工具嵌入网站
 
@@ -81,3 +89,6 @@
 [Catalog](catalog.js) · [Calculations](planners.js) · `node tests/planners.cjs` · `node tests/pages.cjs`
 
 `node tests/embed.cjs`
+
+
+V1.4 操作指南 · V1.5 资源导航 · `node tests/guides.cjs`
