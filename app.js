@@ -1,7 +1,7 @@
 'use strict'
 const $=id=>document.getElementById(id)
 const locales=['en','zh-CN','zh-TW']
-const slugs=['link','qr','preview','format','buttons','check']
+const slugs=site.data.map(x=>x[1])
 const names=site.names
 const hints=[
   ['Enter a number with country code. The visitor chooses whether to send the draft.','输入含国家码的号码，访客打开聊天后自行决定是否发送。','輸入含國碼的號碼，訪客開啟對話後自行決定是否傳送。'],
@@ -32,6 +32,7 @@ let lang
 const t=(...a)=>a[lang]
 let tab, output, ext, drafts={}
 function example(i){
+  if(i>=6)return planners.example(i-6)
   const sample={phone:'+1 202 555 0147',text:t('Hi, could I get your catalog?','您好，可以发一份产品目录吗？','您好，可以傳一份產品型錄嗎？')}
   if(i===2||i===5) return {header:t('Order update','订单更新','訂單更新'),text:t('Hi {{1}}, order {{2}} has shipped.','您好 {{1}}，订单 {{2}} 已发货。','您好 {{1}}，訂單 {{2}} 已出貨。'),values:'Alex\nA-104'}
   if(i===3) return {text:t('*Summer catalog*\nSamples available today.','*夏季新品*\n今天可寄样。','*夏季新品*\n今天可寄樣。')}
@@ -64,14 +65,19 @@ function format(text){
 }
 function update(){
   const b=$('bubble'),d=drafts[tab]
-  for(const el of $('fields').querySelectorAll('input,textarea')) d[el.id]=el.value
+  for(const el of $('fields').querySelectorAll('input,textarea,select')) d[el.id]=el.value
   b.replaceChildren(); b.hidden=false; $('code').hidden=true
   $('raw').textContent=$('error').textContent=$('notice').textContent=''
   $('copy').disabled=$('save').disabled=true
   ext='txt'; output=''
-  $('count').textContent=[...d.text].length+t(' chars',' 字符',' 字元')
+  $('count').textContent=tab>=6?'':[...d.text].length+t(' chars',' 字符',' 字元')
   try{
-    if(tab<=1){
+    if(tab>=6){
+      const r=planners.run(tab-6,d,lang)
+      b.textContent=r.summary
+      output=r.output
+      ext=catalog[tab-6].page[2].toLowerCase()
+    }else if(tab<=1){
       output=kit.chat(d.phone,d.text)
       b.textContent=d.text||'+'+kit.number(d.phone)
       if(tab===1){b.hidden=true;qr(output);ext='png'}
@@ -100,14 +106,14 @@ function update(){
     $('save').textContent=t('Save ','下载 ','下載 ')+ext.toUpperCase()
     $('copy').disabled=$('save').disabled=false
   }catch(err){
-    $('error').textContent=(errors[err.message]||errors.empty)[lang];b.textContent='—'
+    $('error').textContent=tab>=6?err.message:(errors[err.message]||errors.empty)[lang];b.textContent='—'
   }
 }
 function render(){
   const data=drafts[tab]??=example(tab)
   $('name').textContent=names[lang][tab]
   $('sample').textContent=t('Reset example','恢复示例','還原範例')
-  $('hint').textContent=hints[tab][lang]
+  $('hint').textContent=tab>=6?site.data[tab][3][lang][2]:hints[tab][lang]
   $('copy').textContent=tab<2?t('Copy link','复制链接','複製連結'):t('Copy result','复制结果','複製結果')
   $('save').textContent=t('Download','下载','下載')
   $('result').textContent=t('Live preview','实时预览','即時預覽')
@@ -126,6 +132,20 @@ function render(){
     $('fields').append(tools)
   }
   for(const k of Object.keys(data)){
+    if(tab>=6){
+      const [kind,title]=catalog[tab-6].fields[k]
+      const label=document.createElement('label')
+      const el=document.createElement(kind==='zone'?'select':kind==='area'?'textarea':'input')
+      if(kind==='area')el.rows=10
+      else if(kind==='zone'){
+        const zones=new Set(['UTC','Asia/Shanghai','America/Sao_Paulo','Europe/London',...(Intl.supportedValuesOf?.('timeZone')||['America/New_York','Asia/Tokyo','Asia/Taipei','Asia/Singapore','Asia/Kolkata','Europe/Paris'])])
+        for(const z of [...zones].sort())el.add(new Option(z,z))
+      }else if(['date','datetime-local'].includes(kind))el.type=kind
+      else el.inputMode=['int','count','hour','end'].includes(kind)?'numeric':'decimal'
+      el.id=k;el.value=data[k];el.autocomplete='off';el.spellcheck=false
+      label.append(title[lang],el);$('fields').append(label)
+      continue
+    }
     if(tab===5&&k==='header')continue
     const label=document.createElement('label')
     const el=document.createElement(['phone','header'].includes(k)?'input':'textarea')
@@ -134,7 +154,7 @@ function render(){
     el.id=k;el.value=data[k];el.autocomplete='off';el.spellcheck=false;el.dir='auto'
     label.append(labels[k][lang],el);$('fields').append(label)
   }
-  const next=[1,0,5,-1,-1,2][tab]
+  const next=tab>=6?-1:[1,0,5,-1,-1,2][tab]
   $('next').hidden=next<0
   if(next>=0){
     $('next').textContent=names[lang][next]+' →'
@@ -163,7 +183,9 @@ $('save').onclick=()=>{
 const offline=location.protocol==='file:'
 const first=[Number(document.body.dataset.lang),Number(document.body.dataset.tool)]
 const root=new URL(site.page(...first).root||'./',location.href)
+let timer
 function boot(l,i,rebuild){
+  clearInterval(timer)
   lang=l;tab=i
   if(rebuild){
     const {head,body}=site.page(l,i)
@@ -185,6 +207,11 @@ function boot(l,i,rebuild){
   }
   $('language').onchange=e=>navigate(locales.indexOf(e.target.value),i)
   if(tab>=0)bind()
+  if(tab===9)timer=setInterval(()=>{
+    const notice=$('notice').textContent
+    update()
+    $('notice').textContent=notice
+  },1000)
 }
 function navigate(l,i,replace=false){
   const route=offline?'#page-'+l+'-'+i:new URL(site.path(l,i),root).pathname
@@ -195,11 +222,11 @@ function navigate(l,i,replace=false){
 function loadPage(){
   const old=slugs.indexOf(location.hash.slice(1))
   const requested=locales.indexOf(new URLSearchParams(location.search).get('lang'))
-  const local=offline&&location.hash.match(/^#page-([012])-(-1|[0-5])$/)
+  const local=offline&&location.hash.match(/^#page-([012])-(-1|[0-9]|1[0-5])$/)
   if(local)return boot(+local[1],+local[2],true)
   if(old>=0||requested>=0)return navigate(requested<0?first[0]:requested,old<0?first[1]:old,true)
   if(offline)return boot(...first,true)
-  for(let l=0;l<3;l++)for(let i=-1;i<6;i++){
+  for(let l=0;l<3;l++)for(let i=-1;i<site.data.length;i++){
     const path=new URL(site.path(l,i),root).pathname
     if(location.pathname===path||location.pathname===path+'index.html')return boot(l,i,true)
   }

@@ -1,0 +1,40 @@
+const assert=require('node:assert/strict')
+const {example,run}=require('../planners')
+const test=(i,d={},now)=>run(i,{...example(i),...d},0,now)
+for(let i=0;i<10;i++){
+ for(let l=0;l<3;l++)assert.ok(run(i,example(i),l).output)
+ for(const k in example(i))assert.throws(()=>test(i,{[k]:''}))
+}
+assert.equal(test(0).output,'12025550147\n447700900123')
+assert.match(test(0).summary,/Duplicates 1\nReview rows \(1\) 4/)
+assert.throws(()=>test(0,{list:'=1+1\n+123\n1.2e+14'}))
+assert.match(test(1).output,/A saves 50.*\nA = 450 · B = 500\n.*5000/)
+assert.match(test(1,{rateB:0.04}).output,/No nonnegative/)
+assert.match(test(2).output,/ROI = 45.4545%\nROAS = 4×/)
+assert.throws(()=>test(2,{won:401}))
+assert.throws(()=>test(2,{ads:0}))
+const last='2026-02-03T12:00',end=Date.parse(last)+86400000
+assert.equal(test(3,{last},end).summary,'Expired')
+assert.equal(test(3,{last},end-1000).summary,'Remaining 00:00:01')
+assert.throws(()=>test(3,{last},end-86400001))
+const shift={dest:'America/New_York',start:0,end:4}
+assert.equal(test(4,{...shift,day:'2026-03-08'}).summary,'3 hours')
+assert.equal(test(4,{...shift,day:'2026-11-01'}).summary,'5 hours')
+assert.match(test(5).output,/401–530 \(130\)/)
+assert.throws(()=>test(5,{volume:6000,size:1}))
+assert.equal(test(6,{dest:'UTC',team:'UTC',from:23,until:3,start:22,end:6}).summary,'4 hours')
+assert.equal(test(6,{dest:'UTC',team:'UTC',from:22,until:3}).summary,'0 hours')
+assert.match(test(7).output,/2300\nNet hours = 140/)
+assert.match(test(7,{share:0}).summary,/-700/)
+assert.equal(test(8).summary,'7 agents')
+assert.throws(()=>test(8,{busy:0}))
+assert.throws(()=>test(8,{away:100}))
+const value=JSON.parse(example(9).payload)
+value.messages[0].text={body:'private'}
+value.statuses[0].errors=[{code:123}]
+const parsed=test(9,{payload:JSON.stringify({entry:[{changes:[{value},{value}]}]})}).output
+assert.doesNotMatch(parsed,/private/)
+assert.equal(JSON.parse(parsed).length,4)
+assert.equal(JSON.parse(parsed)[1].errors[0],123)
+assert.throws(()=>test(9,{payload:'{}'}))
+console.log('10 planners passed multilingual, validation and boundary tests')

@@ -65,3 +65,12 @@ footer{margin:20px 0 40px;flex-wrap:wrap}
 .pair a{display:inline-block}
 @media(max-width:840px){.cards{grid-template-columns:repeat(2,1fr)}.notes{grid-template-columns:1fr;gap:12px}}
 @media(max-width:560px){.cards{grid-template-columns:1fr;gap:12px}.cards a{padding:18px;gap:8px}.cards b{top:12px}.lead{font-size:15px}}
+
+#fields select{display:block;margin:6px 0;width:100%;font-size:16px;font-weight:400}
+details{margin-top:24px}
+summary{cursor:pointer;color:var(--jade);font-weight:650;margin-bottom:12px}
+.context{padding:12px 0}
+#fields input{min-width:0}
+.stage{grid-template-columns:minmax(0,1fr)}
+.tabs{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+@media(max-width:540px){.edit .bar{flex-wrap:wrap;gap:4px}.actions button{padding:10px}.edit,.view{padding:16px}}

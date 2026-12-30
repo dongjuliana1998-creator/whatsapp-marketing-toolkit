@@ -250,11 +250,16 @@ const names=[
   ['聊天短链接','二维码','模板预览','文本排版','互动按钮','变量检查'],
   ['聊天短連結','QR Code','範本預覽','文字排版','互動按鈕','變數檢查']
 ]
-const related=[["https://www.salesmartly.com/en/","https://www.salesmartly.com/zh/features/crm/","https://www.salesmartly.com/tc/"],["https://www.salesmartly.com/en/blog/docs/whatsapp-interactive-messages","https://www.salesmartly.com/blog/docs/whatsapp-interactive-messages","https://www.salesmartly.com/tc/blog/docs/whatsapp-interactive-messages/"]]
+const extras=typeof module==='undefined'?catalog:require('./catalog')
+for(const tool of extras){
+ data.push(tool.page)
+ names.forEach((row,j)=>row.push(tool.short[j]))
+}
+const related=[["https://www.salesmartly.com/en/","https://www.salesmartly.com/features/omni-channel-chat/","https://www.salesmartly.com/tc/"],["https://www.salesmartly.com/en/blog/docs/whatsapp-interactive-messages","https://www.salesmartly.com/blog/docs/whatsapp-interactive-messages","https://www.salesmartly.com/tc/blog/docs/whatsapp-interactive-messages/"]]
 const homes=[
-  ['WhatsApp Marketing Toolkit','Six free browser tools for chat links, printable QR codes, template checks and interactive messages. No sign-up or API key required.'],
-  ['WhatsApp 营销工具箱','六款免费工具，帮助外贸和跨境电商团队制作聊天链接、展会二维码、订单通知和互动按钮。无需登录或 API 密钥。'],
-  ['WhatsApp 行銷工具箱','六款免費工具，協助外貿與跨境電商團隊製作對話連結、展場 QR Code、訂單通知與互動按鈕。免登入、免 API 金鑰。']
+  ['WhatsApp Marketing Toolkit','16 free WhatsApp tools for contact cleanup, campaign planning, BSP quotes, ad ROI and customer support. No sign-up or API key required.'],
+  ['WhatsApp 营销工具箱','16 款免费工具，覆盖 WhatsApp 名单清洗、群发规划、BSP 比价、广告 ROI 和客服排班。无需登录或 API 密钥。'],
+  ['WhatsApp 行銷工具箱','16 款免費工具，涵蓋 WhatsApp 名單清理、群發規劃、BSP 比價、廣告 ROI 與客服排班。免登入、免 API 金鑰。']
 ]
 const path=(l,i)=>prefixes[l]+(i<0?'':'tools/'+data[i][0]+'/')
 const url=(l,i)=>base+path(l,i)
@@ -262,7 +267,7 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','
 function page(l,i){
  const t=(...a)=>a[l],lang=languages[l],home=i<0
  const [title,desc,s1,s2,s3,q1,a1,q2,a2]=home?homes[l]:data[i][3][l]
- const full=title+(home?t(' · Six free tools',' · 六款免费工具',' · 六款免費工具'):' · Message Kit')
+ const full=title+(home?t(' · 16 free tools',' · 16 款免费工具',' · 16 款免費工具'):' · Message Kit')
  const canonical=url(l,i),locale=t('en_US','zh_CN','zh_TW')
  const root='../'.repeat((l?1:0)+(home?0:2))
  const href=(j,k)=>root+path(j,k)||'./'
@@ -282,7 +287,7 @@ function page(l,i){
  ].join('\n')
  const guide=['README.md','README.zh-CN.md','README.zh-TW.md'][l]
  const header='<header><div class="wrap bar"><a class="brand" '+attrs(l,-1)+'><svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0c574d"/><path d="M9 12h22v14H19l-7 5v-5H9z" stroke="#dbff9b" stroke-width="2" stroke-linejoin="round"/><path d="M14 17h12m-12 4h7" stroke="#dbff9b" stroke-width="2"/></svg>Message Kit</a><div><a href="https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/blob/main/'+guide+'">GitHub ↗</a> <select aria-label="Language" id="language">'+languages.map((x,j)=>'<option value="'+x+'" '+(j===l?'selected':'')+'>'+['English','简体中文','繁體中文'][j]+'</option>').join('')+'</select></div></div></header>'
- const nav='<nav id="nav" class="'+(home?'cards':'tabs')+'">'+data.map((x,k)=>'<a '+attrs(l,k)+(i===k?' aria-current="page"':'')+'><span>0'+(k+1)+(home?' &nbsp; / &nbsp; '+x[2]:'')+'</span>'+(home?'<strong>'+x[3][l][0]+'</strong><small>'+x[3][l][1]+'</small><b>↗</b>':names[l][k])+'</a>').join('')+'</nav>'
+ const nav='<nav id="nav" class="'+(home?'cards':'tabs')+'">'+data.map((x,k)=>'<a '+attrs(l,k)+(i===k?' aria-current="page"':'')+'><span>'+String(k+1).padStart(2,'0')+(home?' &nbsp; / &nbsp; '+x[2]:'')+'</span>'+(home?'<strong>'+x[3][l][0]+'</strong><small>'+x[3][l][1]+'</small><b>↗</b>':names[l][k])+'</a>').join('')+'</nav>'
  const panel=home?'':`<section class="panel">
 <div class="edit"><div class="bar"><h2 id="name"></h2><button id="sample"></button></div><p id="hint"></p>
 <div id="fields"></div><p id="error" role="alert"></p>
@@ -292,10 +297,13 @@ function page(l,i){
 <div class="stage"><canvas hidden id="code" aria-label="QR code"></canvas><div id="bubble" dir="auto"></div></div>
 <pre id="raw" tabindex="0"></pre></div>
 </section>`
- const more=home?'':'<div class="notes"><section><h2>'+t('How to use it','使用步骤','使用步驟')+'</h2><ol>'+[s1,s2,s3].map(s=>'<li>'+s+'</li>').join('')+'</ol></section><section><h2>'+t('Common questions','常见问题','常見問題')+'</h2><h3>'+q1+'</h3><p>'+a1+'</p><h3>'+q2+'</h3><p>'+a2+'</p></section></div><div class="pair">'+t('Related tools','相关工具','相關工具')+' &nbsp; '+[[1,3],[0,3],[5,4],[0,2],[2,5],[2,4]][i].map(k=>'<a '+attrs(l,k)+'>'+names[l][k]+' →</a>').join(' &nbsp; ')+'</div>'
+ const more=home?'':'<div class="notes"><section><h2>'+t('How to use it','使用步骤','使用步驟')+'</h2><ol>'+[s1,s2,s3].map(s=>'<li>'+s+'</li>').join('')+'</ol></section><section><h2>'+t('Common questions','常见问题','常見問題')+'</h2><h3>'+q1+'</h3><p>'+a1+'</p><h3>'+q2+'</h3><p>'+a2+'</p></section></div><div class="pair">'+t('Related tools','相关工具','相關工具')+' &nbsp; '+(extras[i-6]?.pair||[[1,3],[0,3],[5,4],[0,2],[2,5],[2,4]][i]).map(k=>'<a '+attrs(l,k)+'>'+names[l][k]+' →</a>').join(' &nbsp; ')+'</div>'
  const topic=[2,4,5].includes(i)?1:0
- const foot='<footer><span>'+t('Local processing · No messages sent','本地处理 · 不发送消息','本機處理 · 不傳送訊息')+'</span><a target="_blank" rel="noopener noreferrer" href="'+related[topic][l]+'">'+(topic?t('SaleSmartly · Interactive messages','SaleSmartly · 互动消息教程','SaleSmartly · 互動訊息教學'):t('SaleSmartly · Shared inbox','SaleSmartly · 在线客服系统','SaleSmartly · 線上客服系統'))+' ↗</a></footer>'
- const body=header+'<main class="wrap"><p class="kicker">'+(home?'MESSAGE KIT &nbsp; / &nbsp; V1.1':'<a '+attrs(l,-1)+'>← '+homes[l][0]+'</a>')+'</p><h1 id="hero">'+title+'</h1><p class="lead">'+desc+'</p>'+nav+panel+more+foot+'<noscript>'+t('Enable JavaScript for interactive tools.','使用工具请启用 JavaScript。','使用工具請啟用 JavaScript。')+'</noscript></main>'
+ const extra=extras[i-6]
+ const source=i===9?'https://business.whatsapp.com/policy':i===15?'https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages':''
+ const context=extra?'<p class="context">'+t('Next step','下一步','下一步')+' · <a target="_blank" rel="noopener noreferrer" href="https://www.salesmartly.com/'+t('en/','','tc/')+extra.link+'/">SaleSmartly · '+extra.label[l]+' ↗</a>'+(source?' &nbsp; <a href="'+source+'">Meta · '+t('Reference','官方说明','官方說明')+' ↗</a>':'')+'</p>':''
+ const foot='<footer><span>'+t('Local processing · No messages sent','本地处理 · 不发送消息','本機處理 · 不傳送訊息')+'</span>'+(extra?'':'<a target="_blank" rel="noopener noreferrer" href="'+related[topic][l]+'">'+(topic?t('SaleSmartly · Interactive messages','SaleSmartly · 互动消息教程','SaleSmartly · 互動訊息教學'):t('SaleSmartly · Shared inbox','SaleSmartly · 在线客服系统','SaleSmartly · 線上客服系統'))+' ↗</a>')+'</footer>'
+ const body=header+'<main class="wrap"><p class="kicker">'+(home?'MESSAGE KIT &nbsp; / &nbsp; V1.2':'<a '+attrs(l,-1)+'>← '+homes[l][0]+'</a>')+'</p><h1 id="hero">'+title+'</h1><p class="lead">'+desc+'</p>'+(home?nav:panel+more+context+'<details><summary>'+t('All 16 tools','全部 16 款工具','全部 16 款工具')+'</summary>'+nav+'</details>')+foot+'<noscript>'+t('Enable JavaScript for interactive tools.','使用工具请启用 JavaScript。','使用工具請啟用 JavaScript。')+'</noscript></main>'
  return {head,body,lang,root}
 }
 return {languages,path,url,page,data,names}

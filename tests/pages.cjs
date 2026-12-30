@@ -6,7 +6,7 @@ const read = file => fs.readFileSync(file,'utf8')
 const urls = new Set(), titles = new Set()
 for (const [l, name] of ['README.md','README.zh-CN.md','README.zh-TW.md'].entries()) {
   const doc = read(name)
-  for (let i=-1; i<6; i++) {
+  for (let i=-1; i<site.data.length; i++) {
     const url = site.url(l,i)
     const html = read(site.path(l,i)+'index.html')
     urls.add(url)
@@ -27,8 +27,8 @@ for (const [l, name] of ['README.md','README.zh-CN.md','README.zh-TW.md'].entrie
     if (i>=0) assert.ok(doc.includes(url),name+' '+url)
   }
 }
-assert.equal(titles.size,21)
-assert.equal(urls.size,21)
+assert.equal(titles.size,51)
+assert.equal(urls.size,51)
 assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),[...urls].sort())
 assert.ok(fs.existsSync('share.png'))
-console.log('21 pages, metadata, internal links, READMEs and sitemap OK')
+console.log('51 pages, metadata, internal links, READMEs and sitemap OK')

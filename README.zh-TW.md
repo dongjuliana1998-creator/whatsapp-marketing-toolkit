@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[線上開啟工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/)** · **[免費下載六款工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.1 · [MIT 授權](LICENSE)
+**[線上開啟工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/)** · **[免費下載 16 款工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.2 · [MIT 授權](LICENSE)
 
-外貿團隊參展前，可以將索取型錄的訊息製成 QR Code。跨境電商人員準備訂單通知時，也能先檢查變數、預覽買家看到的內容，再將按鈕設定交給工程師。六款工具都能離線使用，免註冊、免安裝，也不需要 API 金鑰。
+外貿與跨境電商團隊可用這套工具清理 Excel 號碼、建立 WhatsApp 對話連結與 QR Code、比較 BSP 報價、安排跨時區群發，並評估廣告 ROI。16 款工具都能離線使用，免註冊、免安裝，也不需要 API 金鑰。
 
 ## 如何開始？
 
@@ -22,6 +22,26 @@
 | [文字排版](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-text-formatter/) | 選取文字，套用粗體、斜體或刪除線標記 | TXT |
 | [互動按鈕產生器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-reply-button-builder/) | 為客服時段內的對話設計 1–3 個不同的回覆按鈕，產生 Cloud API 訊息草稿 | JSON |
 | [範本變數檢查](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-template-variable-checker/) | 找出括號錯誤、編號不連續或遺漏的範例值 | JSON 檢查結果 |
+| [WhatsApp Excel 客戶名單清洗器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-contact-list-cleaner/) | 從 Excel 複製一列手機號碼，統一國際格式、去重並定位需要複核的行。 | TXT |
+| [WhatsApp BSP 報價對比計算器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-bsp-pricing-calculator/) | 比較兩家服務商的月賬單，算出低單價從多少條計費訊息開始抵消月費差。 | TXT |
+| [Click-to-WhatsApp 廣告 ROI 計算器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/click-to-whatsapp-roi-calculator/) | 按發起會話、成交和毛利計算單次對話成本、成交率、ROAS 與營銷 ROI。 | TXT |
+| [WhatsApp 24 小時客服視窗倒數計時](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-24-hour-window/) | 按客戶最近一條入站訊息推算自由回覆截止時間，顯示本機時間和 UTC。 | TXT |
+| [WhatsApp 全球傳送時間規劃器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-send-time-planner/) | 將客戶偏好的當地時段換算為團隊所在時區的傳送日期與時間，標明跨日情況。 | TXT |
+| [WhatsApp 群發分批計劃生成器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-broadcast-batch-planner/) | 按客服承接能力拆分已授權名單，匯出每批開始時間、人數和行號範圍。 | TXT |
+| [全球客戶工作時間重疊計算器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/working-hours-overlap-calculator/) | 按兩個時區的班次找出雙方都在上班的通話時間，支援跨夜班次。 | TXT |
+| [AI 客服成本節省計算器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/ai-customer-service-savings-calculator/) | 扣除人工複核時間和 AI 月費，估算每月釋放工時、淨工時價值和盈虧平衡點。 | TXT |
+| [跨境客服團隊人數計算器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/customer-support-staffing-calculator/) | 根據班次諮詢量、實際處理時長、忙碌率和非接待時間估算單班客服人數。 | TXT |
+| [WhatsApp Webhook 視覺化解析器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-webhook-parser/) | 在本地解析 WhatsApp 回撥 JSON，提取入站訊息型別、廣告來源 ID、送達狀態和錯誤碼。 | JSON |
+
+## 三個可直接操作的流程
+
+- **群發前**，先清理 Excel 號碼欄，確認授權，換算客戶當地時間，再分批。實際任務設定可參考[SaleSmartly · 群發營銷](https://www.salesmartly.com/tc/features/broadcast-messages/)。
+
+- **核算預算**，先比較兩家 BSP 報價，再把活動訊息費計入廣告 ROI。核對訂閱費用可查看[SaleSmartly · 套餐價格](https://www.salesmartly.com/tc/pricing/)。
+
+- **客服排班**，先算單班人數，再按確認解決量扣除複核成本。瞭解可交給 AI 的工作，可參考[SaleSmartly · AI 客服](https://www.salesmartly.com/tc/features/ai-agents/)。
+
+範例數字僅供示範。費用請統一幣別，回呼資料請先去識別化。
 
 ## 兩個實作範例
 
@@ -40,3 +60,5 @@
 在專案根目錄執行 `node tests/core.cjs` 即可測試，無須安裝相依套件。查看[處理邏輯](core.js)、[介面程式碼](app.js)與 [QR Code 元件](vendor/qrcode.js)。回報問題時請使用虛構號碼和範例訂單。
 
 每款工具都有獨立分享網址。編輯 [site.js](site.js) 後，執行 `node build.cjs` 重新產生靜態頁面與網站地圖。
+
+[Catalog](catalog.js) · [Calculations](planners.js) · `node tests/planners.cjs` · `node tests/pages.cjs`

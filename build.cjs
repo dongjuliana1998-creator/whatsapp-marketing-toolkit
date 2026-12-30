@@ -18,6 +18,8 @@ ${head}
 ${i<0?'':'<link rel="preload" as="script" href="'+root+'core.js">'}
 <script defer src="${root}vendor/qrcode.js"></script>
 <script defer src="${root}core.js"></script>
+<script defer src="${root}catalog.js"></script>
+<script defer src="${root}planners.js"></script>
 <script defer src="${root}site.js"></script>
 <script defer src="${root}app.js"></script>
 </head>

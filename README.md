@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[Open the toolkit online](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/)** · **[Download the free toolkit](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.1 · [MIT](LICENSE)
+**[Open the toolkit online](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/)** · **[Download the free toolkit](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.2 · [MIT](LICENSE)
 
-Prepare a trade show QR code, check an order update or draft reply buttons for a WhatsApp conversation. All six tools run in a browser without a login, API key or installation.
+Clean a phone list, create WhatsApp links and QR codes, compare BSP quotes and measure ad ROI. All 16 tools run in a browser without a login, API key or installation.
 
 ## Get started
 
@@ -22,6 +22,26 @@ Use the tool links below to start immediately. For offline use, follow these ste
 | [Text formatter](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-text-formatter/) | Select text to apply bold, italic or strikethrough markers. | TXT |
 | [Interactive reply buttons](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-reply-button-builder/) | Add 1–3 distinct titles to a Cloud API message draft for an active service conversation. | JSON |
 | [Template variable checker](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-template-variable-checker/) | Find malformed braces, gaps in numbering and missing examples. | JSON report |
+| [WhatsApp contact list cleaner for Excel](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-contact-list-cleaner/) | Paste a phone column to remove duplicates and flag rows that need review. | TXT |
+| [WhatsApp BSP quote comparison calculator](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-bsp-pricing-calculator/) | Compare two monthly bills and see when a lower unit price offsets a higher fixed fee. | TXT |
+| [Click-to-WhatsApp ad ROI calculator](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/click-to-whatsapp-roi-calculator/) | Measure cost per conversation, purchase conversion, ROAS and return after variable costs. | TXT |
+| [WhatsApp 24-hour service window countdown](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-24-hour-window/) | Estimate the deadline for a free-form reply from the last incoming customer message. | TXT |
+| [WhatsApp international send time planner](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-send-time-planner/) | Convert a recipient’s preferred local hours into a dated sending schedule in your time zone. | TXT |
+| [WhatsApp broadcast batch planner](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-broadcast-batch-planner/) | Split an opted-in list into timed batches and export the start time and row range for each group. | TXT |
+| [Working hours overlap calculator](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/working-hours-overlap-calculator/) | Find shared business hours for sales calls in two time zones, including overnight shifts. | TXT |
+| [AI customer service savings calculator](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/ai-customer-service-savings-calculator/) | Estimate monthly hours released and the value left after AI fees and review time. | TXT |
+| [Customer support staffing calculator](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/customer-support-staffing-calculator/) | Estimate agents per shift from workload, occupancy and time away from the queue. | TXT |
+| [WhatsApp Webhook JSON parser](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-webhook-parser/) | Inspect inbound messages, referral IDs, delivery events and error codes in a local JSON payload. | JSON |
+
+## Three workflows to try
+
+- **Before a broadcast** — Clean the Excel column, check consent, convert local hours and split the list. For campaign setup see [SaleSmartly · Broadcast planning](https://www.salesmartly.com/en/features/broadcast-messages/).
+
+- **Budget review** — Compare two BSP quotes and add messaging costs to ad ROI. Check subscription costs at [SaleSmartly · Plan pricing](https://www.salesmartly.com/en/pricing/).
+
+- **Support planning** — Estimate staffing, then value verified AI resolutions after review time. Explore [SaleSmartly · AI agents](https://www.salesmartly.com/en/features/ai-agents/).
+
+Sample inputs are illustrative. Use one currency. Redact webhook data before pasting.
 
 ## Two practical examples
 
@@ -40,3 +60,5 @@ The tools do not send messages, check account registration or submit templates. 
 Run `node tests/core.cjs` from the repository root. No package installation is needed. See [core.js](core.js) for transformations and [app.js](app.js) for the interface. The bundled [QR encoder](vendor/qrcode.js) is qrcode-generator 2.0.4 by Kazuhiko Arase. Please use fictitious numbers and sample orders in issues.
 
 Each tool has its own shareable URL. After editing [site.js](site.js), run `node build.cjs` to regenerate the static pages and sitemap.
+
+[Catalog](catalog.js) · [Calculations](planners.js) · `node tests/planners.cjs` · `node tests/pages.cjs`
