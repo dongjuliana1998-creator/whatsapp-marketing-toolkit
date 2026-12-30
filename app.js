@@ -2,11 +2,7 @@
 const $=id=>document.getElementById(id)
 const locales=['en','zh-CN','zh-TW']
 const slugs=['link','qr','preview','format','buttons','check']
-const names=[
-  ['Chat link','QR code','Template preview','Text formatter','Reply buttons','Variable check'],
-  ['聊天短链接','二维码','模板预览','文本排版','互动按钮','变量检查'],
-  ['聊天短連結','QR Code','範本預覽','文字排版','互動按鈕','變數檢查']
-]
+const names=site.names
 const hints=[
   ['Enter a number with country code. The visitor chooses whether to send the draft.','输入含国家码的号码，访客打开聊天后自行决定是否发送。','輸入含國碼的號碼，訪客開啟對話後自行決定是否傳送。'],
   ['Download a PNG for a booth or catalog. Scan it before printing.','下载 PNG 用于展位或目录。印刷前请扫码核对号码和文案。','下載 PNG 用於攤位或型錄。印刷前請掃碼核對號碼與文案。'],
@@ -32,7 +28,7 @@ const errors={
   buttons:['Use 1–3 unique titles of up to 20 characters.','请填写 1–3 个不同的按钮名，每个最多 20 字符。','請填寫 1–3 個不同的按鈕名稱，每個最多 20 字元。'],
   qr:['Shorten the message to fit a QR code.','请缩短预填消息以便生成二维码。','請縮短預填訊息以便產生 QR Code。']
 }
-let lang=Math.max(0,locales.indexOf(new URLSearchParams(location.search).get('lang')))
+let lang
 const t=(...a)=>a[lang]
 let tab, output, ext, drafts={}
 function example(i){
@@ -107,33 +103,14 @@ function update(){
     $('error').textContent=(errors[err.message]||errors.empty)[lang];b.textContent='—'
   }
 }
-const related=[["https://www.salesmartly.com/en/","https://www.salesmartly.com/zh/features/crm/","https://www.salesmartly.com/tc/"],["https://www.salesmartly.com/en/blog/docs/whatsapp-interactive-messages","https://www.salesmartly.com/blog/docs/whatsapp-interactive-messages","https://www.salesmartly.com/tc/blog/docs/whatsapp-interactive-messages/"]]
 function render(){
-  tab=Math.max(0,slugs.indexOf(location.hash.slice(1)))
   const data=drafts[tab]??=example(tab)
-  document.documentElement.lang=locales[lang]
-  $('language').value=locales[lang]
-  const guide = ['README.md','README.zh-CN.md','README.zh-TW.md'][lang]
-  document.querySelector('header a').href='https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/blob/main/'+guide
-  $('hero').textContent=t('WhatsApp Marketing Toolkit','WhatsApp 营销工具箱','WhatsApp 行銷工具箱')
   $('name').textContent=names[lang][tab]
-  document.title=$('name').textContent+' · '+$('hero').textContent
-  $('nav').replaceChildren()
-  names[lang].forEach((name,i)=>{
-    const a=document.createElement('a'),no=document.createElement('span')
-    a.href='#'+slugs[i];no.textContent='0'+(i+1);a.append(no,name)
-    if(i===tab)a.setAttribute('aria-current','page')
-    $('nav').append(a)
-  })
   $('sample').textContent=t('Reset example','恢复示例','還原範例')
   $('hint').textContent=hints[tab][lang]
   $('copy').textContent=tab<2?t('Copy link','复制链接','複製連結'):t('Copy result','复制结果','複製結果')
   $('save').textContent=t('Download','下载','下載')
   $('result').textContent=t('Live preview','实时预览','即時預覽')
-  $('privacy').textContent=t('Processed in your browser. No messages sent.','本地处理，不会发送消息。','本機處理，不會傳送訊息。')
-  const topic=[2,4,5].includes(tab)?1:0
-  $('learn').href=related[topic][lang]
-  $('learn').textContent=topic?t('SaleSmartly · Interactive messages ↗','SaleSmartly · 互动消息教程 ↗','SaleSmartly · 互動訊息教學 ↗'):t('SaleSmartly · Shared inbox ↗','SaleSmartly · 在线客服系统 ↗','SaleSmartly · 線上客服系統 ↗')
   $('fields').replaceChildren()
   if(tab===3){
     const tools=document.createElement('div');tools.className='formats'
@@ -161,16 +138,12 @@ function render(){
   $('next').hidden=next<0
   if(next>=0){
     $('next').textContent=names[lang][next]+' →'
-    $('next').onclick=()=>{drafts[next]={...data};location.hash=slugs[next]}
+    $('next').onclick=()=>{drafts[next]={...data};navigate(lang,next)}
   }
   update()
 }
-$('sample').onclick=()=>{delete drafts[tab];render()}
-$('language').onchange=e=>{
-  lang=locales.indexOf(e.target.value)
-  if(location.protocol!=='file:')history.replaceState(null,'','?lang='+locales[lang]+location.hash)
-  render()
-}
+function bind(){
+  $('sample').onclick=()=>{delete drafts[tab];render()}
 $('fields').oninput=update
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(output);$('notice').textContent=t('Copied','已复制','已複製')}
@@ -183,5 +156,55 @@ $('save').onclick=()=>{
   a.click()
   if(a.href.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-window.addEventListener('hashchange',render)
-render()
+  render()
+}
+
+// Navigation keeps drafts in this tab's memory, never in URLs or persistent storage.
+const offline=location.protocol==='file:'
+const first=[Number(document.body.dataset.lang),Number(document.body.dataset.tool)]
+const root=new URL(site.page(...first).root||'./',location.href)
+function boot(l,i,rebuild){
+  lang=l;tab=i
+  if(rebuild){
+    const {head,body}=site.page(l,i)
+    document.documentElement.lang=locales[l]
+    document.body.dataset.lang=l
+    document.body.dataset.tool=i
+    document.head.querySelectorAll('title,meta[name="description"],meta[property],meta[name="twitter:card"],link[rel="canonical"],link[rel="alternate"],script[type="application/ld+json"]').forEach(el=>el.remove())
+    document.head.insertAdjacentHTML('beforeend',head)
+    document.body.innerHTML=body
+  }
+  for(const a of document.querySelectorAll('a[data-tool]')){
+    const j=Number(a.dataset.lang),k=Number(a.dataset.tool)
+    if(offline)a.href=new URL(site.path(j,k)+'index.html',root).href
+    a.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return
+      e.preventDefault()
+      navigate(j,k)
+    }
+  }
+  $('language').onchange=e=>navigate(locales.indexOf(e.target.value),i)
+  if(tab>=0)bind()
+}
+function navigate(l,i,replace=false){
+  const route=offline?'#page-'+l+'-'+i:new URL(site.path(l,i),root).pathname
+  history[replace?'replaceState':'pushState']({l,i},'',route)
+  boot(l,i,true)
+  window.scrollTo(0,0)
+}
+function loadPage(){
+  const old=slugs.indexOf(location.hash.slice(1))
+  const requested=locales.indexOf(new URLSearchParams(location.search).get('lang'))
+  const local=offline&&location.hash.match(/^#page-([012])-(-1|[0-5])$/)
+  if(local)return boot(+local[1],+local[2],true)
+  if(old>=0||requested>=0)return navigate(requested<0?first[0]:requested,old<0?first[1]:old,true)
+  if(offline)return boot(...first,true)
+  for(let l=0;l<3;l++)for(let i=-1;i<6;i++){
+    const path=new URL(site.path(l,i),root).pathname
+    if(location.pathname===path||location.pathname===path+'index.html')return boot(l,i,true)
+  }
+  boot(...first,true)
+}
+window.addEventListener('popstate',loadPage)
+if(location.search||location.hash)loadPage()
+else boot(...first,false)

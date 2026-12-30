@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>WhatsApp 二维码生成器 · Message Kit</title>
+<meta name="description" content="为产品包装、门店立牌和展位海报免费生成 WhatsApp 聊天二维码。浏览器本地制码，可直接下载 PNG 图片。">
+<link rel="canonical" href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/whatsapp-qr-code-generator/">
+<link rel="alternate" hreflang="en" href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-qr-code-generator/">
+<link rel="alternate" hreflang="zh-CN" href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/whatsapp-qr-code-generator/">
+<link rel="alternate" hreflang="zh-TW" href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-qr-code-generator/">
+<link rel="alternate" hreflang="x-default" href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-qr-code-generator/">
+<meta property="og:title" content="WhatsApp 二维码生成器 · Message Kit">
+<meta property="og:description" content="为产品包装、门店立牌和展位海报免费生成 WhatsApp 聊天二维码。浏览器本地制码，可直接下载 PNG 图片。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/whatsapp-qr-code-generator/">
+<meta property="og:image" content="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/share.png">
+<meta property="og:site_name" content="Message Kit">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WhatsApp 二维码生成器","description":"为产品包装、门店立牌和展位海报免费生成 WhatsApp 聊天二维码。浏览器本地制码，可直接下载 PNG 图片。","url":"https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/whatsapp-qr-code-generator/","inLanguage":"zh-CN","isAccessibleForFree":true,"applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="preload" as="script" href="../../../core.js">
+<script defer src="../../../vendor/qrcode.js"></script>
+<script defer src="../../../core.js"></script>
+<script defer src="../../../site.js"></script>
+<script defer src="../../../app.js"></script>
+</head>
+<body data-lang="1" data-tool="1">
+<header><div class="wrap bar"><a class="brand" href="../../../zh-cn/" data-lang="1" data-tool="-1"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0c574d"/><path d="M9 12h22v14H19l-7 5v-5H9z" stroke="#dbff9b" stroke-width="2" stroke-linejoin="round"/><path d="M14 17h12m-12 4h7" stroke="#dbff9b" stroke-width="2"/></svg>Message Kit</a><div><a href="https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/blob/main/README.zh-CN.md">GitHub ↗</a> <select aria-label="Language" id="language"><option value="en" >English</option><option value="zh-CN" selected>简体中文</option><option value="zh-TW" >繁體中文</option></select></div></div></header><main class="wrap"><p class="kicker"><a href="../../../zh-cn/" data-lang="1" data-tool="-1">← WhatsApp 营销工具箱</a></p><h1 id="hero">WhatsApp 二维码生成器</h1><p class="lead">为产品包装、门店立牌和展位海报免费生成 WhatsApp 聊天二维码。浏览器本地制码，可直接下载 PNG 图片。</p><nav id="nav" class="tabs"><a href="../../../zh-cn/tools/whatsapp-link-generator/" data-lang="1" data-tool="0"><span>01</span>聊天短链接</a><a href="../../../zh-cn/tools/whatsapp-qr-code-generator/" data-lang="1" data-tool="1" aria-current="page"><span>02</span>二维码</a><a href="../../../zh-cn/tools/whatsapp-template-preview/" data-lang="1" data-tool="2"><span>03</span>模板预览</a><a href="../../../zh-cn/tools/whatsapp-text-formatter/" data-lang="1" data-tool="3"><span>04</span>文本排版</a><a href="../../../zh-cn/tools/whatsapp-reply-button-builder/" data-lang="1" data-tool="4"><span>05</span>互动按钮</a><a href="../../../zh-cn/tools/whatsapp-template-variable-checker/" data-lang="1" data-tool="5"><span>06</span>变量检查</a></nav><section class="panel">
+<div class="edit"><div class="bar"><h2 id="name"></h2><button id="sample"></button></div><p id="hint"></p>
+<div id="fields"></div><p id="error" role="alert"></p>
+<div class="actions"><button id="copy" class="solid"></button><button id="save"></button><button id="next"></button></div>
+<div id="notice" role="status"></div></div>
+<div class="view"><div class="bar"><strong id="result"></strong><small id="count"></small></div>
+<div class="stage"><canvas hidden id="code" aria-label="QR code"></canvas><div id="bubble" dir="auto"></div></div>
+<pre id="raw" tabindex="0"></pre></div>
+</section><div class="notes"><section><h2>使用步骤</h2><ol><li>填写带国家码的业务号码。</li><li>预填简短的咨询内容，避免二维码过密。</li><li>下载 PNG，保留四周白边，按实际印刷尺寸试扫。</li></ol></section><section><h2>常见问题</h2><h3>印刷后能更换收件号码吗？</h3><p>这是静态二维码，图案里直接写入聊天链接。更换号码后要重新生成并印刷。</p><h3>二维码里的文案是私密的吗？</h3><p>任何扫码者都能读取。建议用通用的产品咨询语，不要填入客户资料或订单信息。</p></section></div><div class="pair">相关工具 &nbsp; <a href="../../../zh-cn/tools/whatsapp-link-generator/" data-lang="1" data-tool="0">聊天短链接 →</a> &nbsp; <a href="../../../zh-cn/tools/whatsapp-text-formatter/" data-lang="1" data-tool="3">文本排版 →</a></div><footer><span>本地处理 · 不发送消息</span><a target="_blank" rel="noopener noreferrer" href="https://www.salesmartly.com/zh/features/crm/">SaleSmartly · 在线客服系统 ↗</a></footer><noscript>使用工具请启用 JavaScript。</noscript></main>
+</body></html>

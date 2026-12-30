@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/sitemap.xml

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>WhatsApp 範本變數檢查工具 · Message Kit</title>
+<meta name="description" content="免費檢查 WhatsApp 訊息範本的括號錯誤、變數跳號與範例缺漏，修正數字變數後匯出 JSON 校對檔案。">
+<link rel="canonical" href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-template-variable-checker/">
+<link rel="alternate" hreflang="en" href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-template-variable-checker/">
+<link rel="alternate" hreflang="zh-CN" href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/whatsapp-template-variable-checker/">
+<link rel="alternate" hreflang="zh-TW" href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-template-variable-checker/">
+<link rel="alternate" hreflang="x-default" href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-template-variable-checker/">
+<meta property="og:title" content="WhatsApp 範本變數檢查工具 · Message Kit">
+<meta property="og:description" content="免費檢查 WhatsApp 訊息範本的括號錯誤、變數跳號與範例缺漏，修正數字變數後匯出 JSON 校對檔案。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-template-variable-checker/">
+<meta property="og:image" content="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/share.png">
+<meta property="og:site_name" content="Message Kit">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WhatsApp 範本變數檢查工具","description":"免費檢查 WhatsApp 訊息範本的括號錯誤、變數跳號與範例缺漏，修正數字變數後匯出 JSON 校對檔案。","url":"https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-template-variable-checker/","inLanguage":"zh-TW","isAccessibleForFree":true,"applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="preload" as="script" href="../../../core.js">
+<script defer src="../../../vendor/qrcode.js"></script>
+<script defer src="../../../core.js"></script>
+<script defer src="../../../site.js"></script>
+<script defer src="../../../app.js"></script>
+</head>
+<body data-lang="2" data-tool="5">
+<header><div class="wrap bar"><a class="brand" href="../../../zh-tw/" data-lang="2" data-tool="-1"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0c574d"/><path d="M9 12h22v14H19l-7 5v-5H9z" stroke="#dbff9b" stroke-width="2" stroke-linejoin="round"/><path d="M14 17h12m-12 4h7" stroke="#dbff9b" stroke-width="2"/></svg>Message Kit</a><div><a href="https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/blob/main/README.zh-TW.md">GitHub ↗</a> <select aria-label="Language" id="language"><option value="en" >English</option><option value="zh-CN" >简体中文</option><option value="zh-TW" selected>繁體中文</option></select></div></div></header><main class="wrap"><p class="kicker"><a href="../../../zh-tw/" data-lang="2" data-tool="-1">← WhatsApp 行銷工具箱</a></p><h1 id="hero">WhatsApp 範本變數檢查工具</h1><p class="lead">免費檢查 WhatsApp 訊息範本的括號錯誤、變數跳號與範例缺漏，修正數字變數後匯出 JSON 校對檔案。</p><nav id="nav" class="tabs"><a href="../../../zh-tw/tools/whatsapp-link-generator/" data-lang="2" data-tool="0"><span>01</span>聊天短連結</a><a href="../../../zh-tw/tools/whatsapp-qr-code-generator/" data-lang="2" data-tool="1"><span>02</span>QR Code</a><a href="../../../zh-tw/tools/whatsapp-template-preview/" data-lang="2" data-tool="2"><span>03</span>範本預覽</a><a href="../../../zh-tw/tools/whatsapp-text-formatter/" data-lang="2" data-tool="3"><span>04</span>文字排版</a><a href="../../../zh-tw/tools/whatsapp-reply-button-builder/" data-lang="2" data-tool="4"><span>05</span>互動按鈕</a><a href="../../../zh-tw/tools/whatsapp-template-variable-checker/" data-lang="2" data-tool="5" aria-current="page"><span>06</span>變數檢查</a></nav><section class="panel">
+<div class="edit"><div class="bar"><h2 id="name"></h2><button id="sample"></button></div><p id="hint"></p>
+<div id="fields"></div><p id="error" role="alert"></p>
+<div class="actions"><button id="copy" class="solid"></button><button id="save"></button><button id="next"></button></div>
+<div id="notice" role="status"></div></div>
+<div class="view"><div class="bar"><strong id="result"></strong><small id="count"></small></div>
+<div class="stage"><canvas hidden id="code" aria-label="QR code"></canvas><div id="bubble" dir="auto"></div></div>
+<pre id="raw" tabindex="0"></pre></div>
+</section><div class="notes"><section><h2>使用步驟</h2><ol><li>貼上含有 {{1}} 與 {{2}} 等預留位置的內文。</li><li>依編號填入範例，每個不同變數各占一行，不可留白。</li><li>依提示修正錯誤，逐一比對套用結果與原文。</li></ol></section><section><h2>常見問題</h2><h3>為什麼 {{1}} 後直接接 {{3}} 會出錯？</h3><p>本工具會檢查編號是否連續。請補上遺漏的欄位，或一併調整後續編號和對應範例。</p><h3>檢查通過就一定能獲得核准嗎？</h3><p>不一定。這裡僅檢查內文的數字變數，不評估命名變數、訊息類別或政策合規性，最終由 Meta 審核。</p></section></div><div class="pair">相關工具 &nbsp; <a href="../../../zh-tw/tools/whatsapp-template-preview/" data-lang="2" data-tool="2">範本預覽 →</a> &nbsp; <a href="../../../zh-tw/tools/whatsapp-reply-button-builder/" data-lang="2" data-tool="4">互動按鈕 →</a></div><footer><span>本機處理 · 不傳送訊息</span><a target="_blank" rel="noopener noreferrer" href="https://www.salesmartly.com/tc/blog/docs/whatsapp-interactive-messages/">SaleSmartly · 互動訊息教學 ↗</a></footer><noscript>使用工具請啟用 JavaScript。</noscript></main>
+</body></html>

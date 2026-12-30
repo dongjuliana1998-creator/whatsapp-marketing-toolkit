@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[線上開啟工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/?lang=zh-TW)** · **[免費下載六款工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.0 · [MIT 授權](LICENSE)
+**[線上開啟工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/)** · **[免費下載六款工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.1 · [MIT 授權](LICENSE)
 
 外貿團隊參展前，可以將索取型錄的訊息製成 QR Code。跨境電商人員準備訂單通知時，也能先檢查變數、預覽買家看到的內容，再將按鈕設定交給工程師。六款工具都能離線使用，免註冊、免安裝，也不需要 API 金鑰。
 
@@ -16,12 +16,12 @@
 
 | 免費工具 | 使用情境 | 匯出格式 |
 |---|---|---|
-| [WhatsApp 短連結產生器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/?lang=zh-TW#link) | 輸入含國碼的號碼和預填訊息，產生 wa.me 連結，由訪客決定是否傳送 | TXT |
-| [WhatsApp QR Code 產生器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/?lang=zh-TW#qr) | 在攤位立牌、包裝或型錄放上對話入口 | PNG |
-| [訊息範本預覽](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/?lang=zh-TW#preview) | 用範例值代入內文中的數字變數，預覽標題與內文 | TXT |
-| [文字排版](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/?lang=zh-TW#format) | 選取文字，套用粗體、斜體或刪除線標記 | TXT |
-| [互動按鈕產生器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/?lang=zh-TW#buttons) | 為客服時段內的對話設計 1–3 個不同的回覆按鈕，產生 Cloud API 訊息草稿 | JSON |
-| [範本變數檢查](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/?lang=zh-TW#check) | 找出括號錯誤、編號不連續或遺漏的範例值 | JSON 檢查結果 |
+| [WhatsApp 短連結產生器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-link-generator/) | 輸入含國碼的號碼和預填訊息，產生 wa.me 連結，由訪客決定是否傳送 | TXT |
+| [WhatsApp QR Code 產生器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-qr-code-generator/) | 在攤位立牌、包裝或型錄放上對話入口 | PNG |
+| [訊息範本預覽](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-template-preview/) | 用範例值代入內文中的數字變數，預覽標題與內文 | TXT |
+| [文字排版](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-text-formatter/) | 選取文字，套用粗體、斜體或刪除線標記 | TXT |
+| [互動按鈕產生器](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-reply-button-builder/) | 為客服時段內的對話設計 1–3 個不同的回覆按鈕，產生 Cloud API 訊息草稿 | JSON |
+| [範本變數檢查](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-template-variable-checker/) | 找出括號錯誤、編號不連續或遺漏的範例值 | JSON 檢查結果 |
 
 ## 兩個實作範例
 
@@ -38,3 +38,5 @@
 ## 開發與回報
 
 在專案根目錄執行 `node tests/core.cjs` 即可測試，無須安裝相依套件。查看[處理邏輯](core.js)、[介面程式碼](app.js)與 [QR Code 元件](vendor/qrcode.js)。回報問題時請使用虛構號碼和範例訂單。
+
+每款工具都有獨立分享網址。編輯 [site.js](site.js) 後，執行 `node build.cjs` 重新產生靜態頁面與網站地圖。
