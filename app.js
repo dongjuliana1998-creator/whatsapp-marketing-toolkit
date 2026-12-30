@@ -113,6 +113,8 @@ function render(){
   const data=drafts[tab]??=example(tab)
   document.documentElement.lang=locales[lang]
   $('language').value=locales[lang]
+  const guide = ['README.md','README.zh-CN.md','README.zh-TW.md'][lang]
+  document.querySelector('header a').href='https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/blob/main/'+guide
   $('hero').textContent=t('WhatsApp Marketing Toolkit','WhatsApp 营销工具箱','WhatsApp 行銷工具箱')
   $('name').textContent=names[lang][tab]
   document.title=$('name').textContent+' · '+$('hero').textContent
