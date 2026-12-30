@@ -2,9 +2,26 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[線上開啟工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/)** · **[免費下載 16 款工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.2 · [MIT 授權](LICENSE)
+**[線上開啟工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/)** · **[免費下載 16 款工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.3 · [MIT 授權](LICENSE)
 
 外貿與跨境電商團隊可用這套工具清理 Excel 號碼、建立 WhatsApp 對話連結與 QR Code、比較 BSP 報價、安排跨時區群發，並評估廣告 ROI。16 款工具都能離線使用，免註冊、免安裝，也不需要 API 金鑰。
+
+## 將任一工具嵌入網站
+
+[開啟元件設定與預覽](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/#embed) · [預覽 BSP 比價元件](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-bsp-pricing-calculator/#embed)
+
+在工具頁按下**複製嵌入程式碼**，貼到網站或 WordPress 的「自訂 HTML」區塊。透過**預覽與設定**切換工具、語言、高度與署名。寬度隨容器調整。
+
+以下範例適用於比較 WhatsApp BSP 報價的文章
+
+```html
+<iframe src="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/embed/?tool=whatsapp-bsp-pricing-calculator&amp;lang=zh-TW" title="WhatsApp BSP 報價對比計算器" lang="zh-TW" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-write" width="100%" height="760" style="display:block;width:100%;border:0"></iframe>
+<small lang="zh-TW">工具來源 · <a href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/tools/whatsapp-bsp-pricing-calculator/" target="_blank" rel="nofollow noopener noreferrer">Message Kit — WhatsApp BSP 報價對比計算器</a> · <a href="https://www.salesmartly.com/tc/pricing/" target="_blank" rel="nofollow noopener noreferrer">SaleSmartly 套餐價格</a></small>
+```
+
+可選署名包含工具原頁與 SaleSmartly 相關資料，兩個連結均標記 nofollow。元件在線載入 GitHub Pages 資源，使用預設範例，不帶入目前輸入。無需額外腳本或 API 金鑰。
+
+若平台過濾 iframe，可直接連結工具原頁。網站如設定了 frame-src 白名單，請檢查是否允許 https://dongjuliana1998-creator.github.io 。窄螢幕可提高元件高度或在內部捲動。
 
 ## 如何開始？
 
@@ -62,3 +79,5 @@
 每款工具都有獨立分享網址。編輯 [site.js](site.js) 後，執行 `node build.cjs` 重新產生靜態頁面與網站地圖。
 
 [Catalog](catalog.js) · [Calculations](planners.js) · `node tests/planners.cjs` · `node tests/pages.cjs`
+
+`node tests/embed.cjs`

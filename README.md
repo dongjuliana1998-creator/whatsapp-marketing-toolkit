@@ -2,9 +2,26 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[Open the toolkit online](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/)** · **[Download the free toolkit](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.2 · [MIT](LICENSE)
+**[Open the toolkit online](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/)** · **[Download the free toolkit](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.3 · [MIT](LICENSE)
 
 Clean a phone list, create WhatsApp links and QR codes, compare BSP quotes and measure ad ROI. All 16 tools run in a browser without a login, API key or installation.
+
+## Embed any of the 16 tools
+
+[Open the embed builder](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/#embed) · [Try the BSP calculator](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-bsp-pricing-calculator/#embed)
+
+On any tool page, select **Copy embed code** and paste it into a custom HTML block. Use **Preview & settings** to choose the language, height and attribution. The width follows the container.
+
+Example for a BSP pricing article
+
+```html
+<iframe src="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/embed/?tool=whatsapp-bsp-pricing-calculator&amp;lang=en" title="WhatsApp BSP quote comparison calculator" lang="en" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-write" width="100%" height="760" style="display:block;width:100%;border:0"></iframe>
+<small lang="en">Source · <a href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/tools/whatsapp-bsp-pricing-calculator/" target="_blank" rel="nofollow noopener noreferrer">Message Kit — WhatsApp BSP quote comparison calculator</a> · <a href="https://www.salesmartly.com/en/pricing/" target="_blank" rel="nofollow noopener noreferrer">SaleSmartly Plan pricing</a></small>
+```
+
+The optional credit links to the original tool and a relevant SaleSmartly resource. Both links use nofollow. The iframe loads hosted assets from GitHub Pages and starts with sample data. Your current inputs stay out of the snippet. No host script or API key is needed.
+
+If your editor filters iframes, link to the tool instead. For sites with a frame-src allowlist, check that it includes https://dongjuliana1998-creator.github.io. On narrow screens increase the height or scroll inside the frame.
 
 ## Get started
 
@@ -62,3 +79,5 @@ Run `node tests/core.cjs` from the repository root. No package installation is n
 Each tool has its own shareable URL. After editing [site.js](site.js), run `node build.cjs` to regenerate the static pages and sitemap.
 
 [Catalog](catalog.js) · [Calculations](planners.js) · `node tests/planners.cjs` · `node tests/pages.cjs`
+
+`node tests/embed.cjs`

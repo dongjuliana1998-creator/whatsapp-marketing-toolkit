@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const site=require('../site')
+const read=path=>fs.readFileSync(path,'utf8')
+assert.match(read('embed/index.html'),/name="robots" content="noindex"/)
+assert.ok(!read('sitemap.xml').includes('/embed/'))
+for(const [l,file] of ['README.md','README.zh-CN.md','README.zh-TW.md'].entries()){
+ assert.ok(read(file).includes(site.embed(l,7)))
+ for(let i=0;i<site.data.length;i++){
+  const html=site.embed(l,i)
+  const src=new URL(html.match(/src="([^"]+)"/)[1].replaceAll('&amp;','&'))
+  assert.equal(src.searchParams.get('lang'),site.languages[l])
+  assert.equal(src.searchParams.get('tool'),site.data[i][0])
+  assert.equal(src.searchParams.size,2)
+  assert.ok(html.includes(site.url(l,i)))
+  assert.equal(html.match(/nofollow noopener noreferrer/g).length,2)
+  assert.ok(html.includes('https://www.salesmartly.com/'))
+  assert.doesNotMatch(html,/<script/)
+  assert.doesNotMatch(site.embed(l,i,540,false),/<a |<small/)
+  assert.match(read(site.path(l,i)+'index.html'),/id="snippet"/)
+ }
+}
+assert.throws(()=>site.embed(0,0,'760" onload="'))
+assert.throws(()=>site.embed(-1,0))
+assert.throws(()=>site.embed(0,16))
+console.log('48 embed variants, attribution options, docs and bounds passed')

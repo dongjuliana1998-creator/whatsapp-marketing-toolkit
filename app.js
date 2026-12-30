@@ -154,7 +154,7 @@ function render(){
     el.id=k;el.value=data[k];el.autocomplete='off';el.spellcheck=false;el.dir='auto'
     label.append(labels[k][lang],el);$('fields').append(label)
   }
-  const next=tab>=6?-1:[1,0,5,-1,-1,2][tab]
+  const next=widget||tab>=6?-1:[1,0,5,-1,-1,2][tab]
   $('next').hidden=next<0
   if(next>=0){
     $('next').textContent=names[lang][next]+' →'
@@ -181,7 +181,8 @@ $('save').onclick=()=>{
 
 // Navigation keeps drafts in this tab's memory, never in URLs or persistent storage.
 const offline=location.protocol==='file:'
-const first=[Number(document.body.dataset.lang),Number(document.body.dataset.tool)]
+const widget=document.body.classList.contains('widget')
+const first=widget?[0,-1]:[Number(document.body.dataset.lang),Number(document.body.dataset.tool)]
 const root=new URL(site.page(...first).root||'./',location.href)
 let timer
 function boot(l,i,rebuild){
@@ -206,6 +207,7 @@ function boot(l,i,rebuild){
     }
   }
   $('language').onchange=e=>navigate(locales.indexOf(e.target.value),i)
+  bindPublisher()
   if(tab>=0)bind()
   if(tab===9)timer=setInterval(()=>{
     const notice=$('notice').textContent
@@ -232,6 +234,67 @@ function loadPage(){
   }
   boot(...first,true)
 }
-window.addEventListener('popstate',loadPage)
-if(location.search||location.hash)loadPage()
-else boot(...first,false)
+function bindPublisher(){
+ const settings=$('settings'),toggle=$('configure'),code=$('htmlCode')
+ const labels=['English','简体中文','繁體中文']
+ function refresh(){
+  const i=Number($('embedTool').value),l=Number($('embedLang').value)
+  code.value=site.embed(l,i,Number($('embedHeight').value),$('credit').checked)
+  $('selectedTool').textContent=site.data[i][3][l][0]+' · '+labels[l]
+  $('copied').textContent=''
+  // HTML comes from a closed catalog. Use local assets for offline previews.
+  $('framePreview').replaceChildren()
+  if(!settings.hidden){
+   const template=document.createElement('template')
+   template.innerHTML=code.value
+   const frame=template.content.querySelector('iframe')
+   frame.src=new URL('embed/index.html'+new URL(frame.src).search,root).href
+   $('framePreview').append(template.content)
+  }
+ }
+ toggle.onclick=()=>{
+  settings.hidden=!settings.hidden
+  toggle.setAttribute('aria-expanded',String(!settings.hidden))
+  refresh()
+ }
+ settings.onchange=refresh
+ $('snippet').onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(code.value)
+   $('copied').textContent=t('Copied · paste in an HTML block','已复制，请粘贴到 HTML 区块','已複製，請貼到 HTML 區塊')
+  }catch{
+   if(settings.hidden)toggle.click()
+   code.focus();code.select()
+   $('copied').textContent=t('Select Copy or press Ctrl/Cmd+C','请选择复制或按 Ctrl/Cmd+C','請選擇複製或按 Ctrl/Cmd+C')
+  }
+ }
+ refresh()
+ if(location.hash==='#embed'){
+  toggle.click()
+  $('embed').scrollIntoView()
+ }
+}
+function mountWidget(){
+ const q=new URLSearchParams(location.search)
+ lang=locales.indexOf(q.get('lang'))
+ tab=site.data.findIndex(x=>x[0]===q.get('tool'))
+ if(tab<0||lang<0)return
+ document.documentElement.lang=locales[lang]
+ document.title=site.data[tab][3][lang][0]
+ const main=document.querySelector('main')
+ main.innerHTML='<h1></h1>'+site.page(lang,tab).panel
+ main.querySelector('h1').textContent=document.title
+ bind()
+ if(tab===9)setInterval(()=>{
+  const notice=$('notice').textContent
+  update()
+  $('notice').textContent=notice
+ },1000)
+}
+
+if(widget)mountWidget()
+else{
+ window.addEventListener('popstate',loadPage)
+ if(location.search||location.hash)loadPage()
+ else boot(...first,false)
+}

@@ -2,9 +2,26 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[在线使用工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/)** · **[免费下载 16 个工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.2 · [MIT 许可](LICENSE)
+**[在线使用工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/)** · **[免费下载 16 个工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.3 · [MIT 许可](LICENSE)
 
 外贸和跨境电商团队可以用这套工具清洗 Excel 号码、生成 WhatsApp 聊天链接和二维码、比较 BSP 报价、安排跨时区群发，并复盘广告 ROI。16 个工具都能离线使用，无需注册、安装软件或填写 API 密钥。
+
+## 把任意一款工具嵌入网站
+
+[打开组件配置与预览](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/#embed) · [预览 BSP 比价组件](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/whatsapp-bsp-pricing-calculator/#embed)
+
+在工具页点击**复制嵌入代码**，粘贴到网站或 WordPress 的「自定义 HTML」区块。通过**预览与设置**切换工具、语言、高度与署名。宽度跟随容器。
+
+示例适用于比较 WhatsApp BSP 报价的文章
+
+```html
+<iframe src="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/embed/?tool=whatsapp-bsp-pricing-calculator&amp;lang=zh-CN" title="WhatsApp BSP 报价对比计算器" lang="zh-CN" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-write" width="100%" height="760" style="display:block;width:100%;border:0"></iframe>
+<small lang="zh-CN">工具来源 · <a href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/whatsapp-bsp-pricing-calculator/" target="_blank" rel="nofollow noopener noreferrer">Message Kit — WhatsApp BSP 报价对比计算器</a> · <a href="https://www.salesmartly.com/pricing/" target="_blank" rel="nofollow noopener noreferrer">SaleSmartly 套餐价格</a></small>
+```
+
+可选署名包含工具原页和 SaleSmartly 相关资料，两个链接均标记 nofollow。组件在线加载 GitHub Pages 资源，使用默认示例，不带入当前输入。无需额外脚本或 API 密钥。
+
+若平台过滤 iframe，可直接链接工具原页。网站如配置了 frame-src 白名单，请检查是否允许 https://dongjuliana1998-creator.github.io 。窄屏可提高组件高度或在内部滚动。
 
 ## 怎么开始？
 
@@ -62,3 +79,5 @@
 每个工具都有独立分享地址。编辑 [site.js](site.js) 后，运行 `node build.cjs` 重新生成静态页面与站点地图。
 
 [Catalog](catalog.js) · [Calculations](planners.js) · `node tests/planners.cjs` · `node tests/pages.cjs`
+
+`node tests/embed.cjs`

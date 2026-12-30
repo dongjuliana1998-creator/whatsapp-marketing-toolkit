@@ -264,6 +264,41 @@ const homes=[
 const path=(l,i)=>prefixes[l]+(i<0?'':'tools/'+data[i][0]+'/')
 const url=(l,i)=>base+path(l,i)
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
+// The host only needs HTML. Never serialize drafts or untrusted URL parameters.
+function embed(l,i,height=760,credit=true){
+ if(!Number.isInteger(i)||!data[i]||!Number.isInteger(l)||!languages[l])throw RangeError('Unknown tool or language')
+ if(!Number.isInteger(height)||height<360||height>2000)throw RangeError('Invalid frame height')
+ const tool=data[i],title=esc(tool[3][l][0]),lang=languages[l]
+ const src=base+'embed/?tool='+tool[0]+'&amp;lang='+lang
+ const frame='<iframe src="'+src+'" title="'+title+'" lang="'+lang+'" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-write" width="100%" height="'+height+'" style="display:block;width:100%;border:0"></iframe>'
+ if(!credit)return frame
+ const extra=extras[i-6],topic=[2,4,5].includes(i)?1:0
+ const target=extra?'https://www.salesmartly.com/'+['en/','','tc/'][l]+extra.link+'/':related[topic][l]
+ const label=extra?extra.label[l]:topic?['Interactive messages','互动消息教程','互動訊息教學'][l]:['Shared inbox','在线客服系统','線上客服系統'][l]
+ const link=(href,text)=>'<a href="'+href+'" target="_blank" rel="nofollow noopener noreferrer">'+text+'</a>'
+ return frame+'\n<small lang="'+lang+'">'+['Source','工具来源','工具來源'][l]+' · '+link(url(l,i),'Message Kit — '+title)+' · '+link(target,'SaleSmartly '+esc(label))+'</small>'
+}
+function publisher(l,i){
+ const t=(...s)=>s[l],chosen=i<0?0:i
+ const options=(list,selected)=>list.map((v,k)=>'<option value="'+k+'"'+(selected===k?' selected':'')+'>'+esc(v)+'</option>').join('')
+ return `<section class="publisher" id="embed">
+ <div class="publish-row"><strong>&lt;/&gt; &nbsp; ${t('Embed on your website','嵌入到你的网站','嵌入到你的網站')}</strong>
+ <button id="configure" aria-controls="settings" aria-expanded="false">${t('Preview & settings','预览与设置','預覽與設定')}</button>
+ <button id="snippet" class="solid">${t('Copy embed code','复制嵌入代码','複製嵌入程式碼')}</button></div>
+ <small id="selectedTool"></small> <span id="copied" role="status"></span>
+ <div id="settings" hidden>
+ <div class="settings-grid">
+ <label>${t('Tool','选择工具','選擇工具')}<select id="embedTool">${options(data.map(x=>x[3][l][0]),chosen)}</select></label>
+ <label>${t('Language','组件语言','元件語言')}<select id="embedLang">${options(['English','简体中文','繁體中文'],l)}</select></label>
+ <label>${t('Height (px)','高度（像素）','高度（像素）')}<select id="embedHeight"><option>540</option><option selected>760</option><option>1000</option><option>1280</option></select></label>
+ </div>
+ <label class="credit"><input id="credit" type="checkbox" checked> ${t('Include source and SaleSmartly resource links','附上工具来源与 SaleSmartly 相关资料链接','附上工具來源與 SaleSmartly 相關資料連結')}</label>
+ <p>${t('Paste into a custom HTML block. The widget loads its own example, never your input.','粘贴到网站的自定义 HTML 区块。组件使用默认示例，不含本页填写的数据。','貼到網站的自訂 HTML 區塊。元件使用預設範例，不含本頁填寫的資料。')}</p>
+ <textarea readonly rows="4" aria-label="HTML" id="htmlCode"></textarea>
+ <div id="framePreview"></div>
+ </div></section>`
+}
+
 function page(l,i){
  const t=(...a)=>a[l],lang=languages[l],home=i<0
  const [title,desc,s1,s2,s3,q1,a1,q2,a2]=home?homes[l]:data[i][3][l]
@@ -303,9 +338,9 @@ function page(l,i){
  const source=i===9?'https://business.whatsapp.com/policy':i===15?'https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages':''
  const context=extra?'<p class="context">'+t('Next step','下一步','下一步')+' · <a target="_blank" rel="noopener noreferrer" href="https://www.salesmartly.com/'+t('en/','','tc/')+extra.link+'/">SaleSmartly · '+extra.label[l]+' ↗</a>'+(source?' &nbsp; <a href="'+source+'">Meta · '+t('Reference','官方说明','官方說明')+' ↗</a>':'')+'</p>':''
  const foot='<footer><span>'+t('Local processing · No messages sent','本地处理 · 不发送消息','本機處理 · 不傳送訊息')+'</span>'+(extra?'':'<a target="_blank" rel="noopener noreferrer" href="'+related[topic][l]+'">'+(topic?t('SaleSmartly · Interactive messages','SaleSmartly · 互动消息教程','SaleSmartly · 互動訊息教學'):t('SaleSmartly · Shared inbox','SaleSmartly · 在线客服系统','SaleSmartly · 線上客服系統'))+' ↗</a>')+'</footer>'
- const body=header+'<main class="wrap"><p class="kicker">'+(home?'MESSAGE KIT &nbsp; / &nbsp; V1.2':'<a '+attrs(l,-1)+'>← '+homes[l][0]+'</a>')+'</p><h1 id="hero">'+title+'</h1><p class="lead">'+desc+'</p>'+(home?nav:panel+more+context+'<details><summary>'+t('All 16 tools','全部 16 款工具','全部 16 款工具')+'</summary>'+nav+'</details>')+foot+'<noscript>'+t('Enable JavaScript for interactive tools.','使用工具请启用 JavaScript。','使用工具請啟用 JavaScript。')+'</noscript></main>'
- return {head,body,lang,root}
+ const body=header+'<main class="wrap"><p class="kicker">'+(home?'MESSAGE KIT &nbsp; / &nbsp; V1.3':'<a '+attrs(l,-1)+'>← '+homes[l][0]+'</a>')+'</p><h1 id="hero">'+title+'</h1><p class="lead">'+desc+'</p>'+(home?publisher(l,i)+nav:panel+publisher(l,i)+more+context+'<details><summary>'+t('All 16 tools','全部 16 款工具','全部 16 款工具')+'</summary>'+nav+'</details>')+foot+'<noscript>'+t('Enable JavaScript for interactive tools.','使用工具请启用 JavaScript。','使用工具請啟用 JavaScript。')+'</noscript></main>'
+ return {head,body,lang,root,panel}
 }
-return {languages,path,url,page,data,names}
+return {languages,path,url,page,data,names,embed}
 })()
 if(typeof module!=='undefined') module.exports=site
