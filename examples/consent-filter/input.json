@@ -1,0 +1,41 @@
+{
+  "brand": "A",
+  "purpose": "promo",
+  "events": [
+    [
+      "A",
+      "U1",
+      "promo",
+      3,
+      "deny"
+    ],
+    [
+      "A",
+      "U1",
+      "promo",
+      1,
+      "allow"
+    ],
+    [
+      "B",
+      "U2",
+      "promo",
+      1,
+      "allow"
+    ],
+    [
+      "A",
+      "U2",
+      "orders",
+      1,
+      "allow"
+    ],
+    [
+      "A",
+      "U3",
+      "promo",
+      2,
+      "allow"
+    ]
+  ]
+}

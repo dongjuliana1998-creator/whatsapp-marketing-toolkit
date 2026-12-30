@@ -21,3 +21,5 @@
 - [实现代码](../planners.js) · `planners.run(5, inputs, 1)`
 - [选型依据：WhatsApp API 一天能群发多少客户？额度、吞吐量与送达量怎么算](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/research/marketing/messaging-limits/index.md)
 - [相关资源](../awesome-whatsapp-tools/README.md) · 示例为测试输入，使用客户资料前先脱敏。
+
+延伸测试 · [多号码滚动额度计算](../examples/rolling-capacity/README.md)

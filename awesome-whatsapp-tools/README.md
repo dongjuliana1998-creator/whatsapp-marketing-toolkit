@@ -2,6 +2,8 @@
 
 [16 款免费工具](../docs/README.md) · [商业选型研究](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/research/README.md) · [中文首页](../README.zh-CN.md)
 
+[10 组本地技术示例](../examples/README.md) · [销售与运营选型决策](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/decisions/README.md)
+
 ## 先选采购任务
 
 - [WhatsApp BSP 与 API 接入服务](whatsapp-bsp-providers.md) — 先决定买工作台还是接口。

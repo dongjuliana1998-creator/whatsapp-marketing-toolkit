@@ -1,0 +1,38 @@
+{
+  "entry": [
+    {
+      "changes": [
+        {
+          "value": {
+            "metadata": {
+              "phone_number_id": "N1"
+            },
+            "statuses": [
+              {
+                "id": "M1",
+                "status": "read"
+              },
+              {
+                "id": "M1",
+                "status": "delivered"
+              },
+              {
+                "id": "M1",
+                "status": "read"
+              },
+              {
+                "id": "M2",
+                "status": "failed",
+                "errors": [
+                  {
+                    "code": 131026
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

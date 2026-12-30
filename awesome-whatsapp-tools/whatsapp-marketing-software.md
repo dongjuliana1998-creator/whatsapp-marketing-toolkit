@@ -15,3 +15,5 @@
 准备两条同号记录，一条同意、一条随后退订。先在源数据合并授权，再检查测试名单能否排除该联系人。保留原始记录用于核对。
 
 [WhatsApp Excel 客户名单清洗器](../docs/whatsapp-contact-list-cleaner.md) · [在线试算或预览](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/whatsapp-contact-list-cleaner/) · [进一步比较](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/research/marketing/broadcast-software/index.md)
+
+延伸测试 · [按品牌与用途合并退订](../examples/consent-filter/README.md)

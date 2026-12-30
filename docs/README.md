@@ -22,3 +22,5 @@
 | [AI 客服成本节省计算器](ai-customer-service-savings-calculator.md) | AI 客服能省多少钱，复核工时怎么算？ | [打开](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/ai-customer-service-savings-calculator/) |
 | [跨境客服团队人数计算器](customer-support-staffing-calculator.md) | 群发后每班 300 个咨询，需要多少名客服？ | [打开](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/customer-support-staffing-calculator/) |
 | [WhatsApp Webhook 可视化解析器](whatsapp-webhook-parser.md) | 怎么从 WhatsApp Webhook 提取广告来源与错误码？ | [打开](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/whatsapp-webhook-parser/) |
+
+[用 Node.js 运行 10 组示例](../examples/README.md)

@@ -1,0 +1,17 @@
+[
+  {
+    "number": "N1",
+    "owner": "A",
+    "agent": "B"
+  },
+  {
+    "number": "N2",
+    "owner": "C",
+    "agent": null
+  },
+  {
+    "number": "N3",
+    "owner": "B",
+    "agent": null
+  }
+]

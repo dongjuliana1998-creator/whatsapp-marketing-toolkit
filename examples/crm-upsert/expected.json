@@ -1,0 +1,19 @@
+[
+  {
+    "brand": "A",
+    "buyer": "U7",
+    "owner": "Lin",
+    "messages": [
+      "M1",
+      "M2"
+    ]
+  },
+  {
+    "brand": "B",
+    "buyer": "U7",
+    "owner": "Lee",
+    "messages": [
+      "M3"
+    ]
+  }
+]

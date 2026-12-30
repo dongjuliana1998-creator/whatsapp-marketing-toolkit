@@ -1,0 +1,17 @@
+{
+  "owner": "B",
+  "supervisor": "M",
+  "observed": {
+    "A": {
+      "thread": false,
+      "profile": true
+    },
+    "B": {
+      "thread": true,
+      "profile": true
+    },
+    "M": {
+      "thread": true
+    }
+  }
+}

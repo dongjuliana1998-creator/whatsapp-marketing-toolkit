@@ -21,3 +21,5 @@
 - [实现代码](../planners.js) · `planners.run(9, inputs, 1)`
 - [选型依据：Facebook 和 TikTok 广告导到同一个 WhatsApp 号码，如何区分客户来源？](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/research/integrations/facebook-tiktok-whatsapp/index.md)
 - [相关资源](../awesome-whatsapp-tools/README.md) · 示例为测试输入，使用客户资料前先脱敏。
+
+延伸测试 · [WhatsApp 乱序回执与重放](../examples/webhook-status/README.md)

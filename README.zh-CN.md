@@ -2,9 +2,15 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[在线使用工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/)** · **[免费下载 16 个工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.5 · [MIT 许可](LICENSE)
+**[在线使用工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/)** · **[免费下载 16 个工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.6 · [MIT 许可](LICENSE)
 
 外贸和跨境电商团队可以用这套工具清洗 Excel 号码、生成 WhatsApp 聊天链接和二维码、比较 BSP 报价、安排跨时区群发，并复盘广告 ROI。16 个工具都能离线使用，无需注册、安装软件或填写 API 密钥。
+
+## 10 组可运行的 WhatsApp 接入示例
+
+[输入、源码与预期结果](examples/README.md) · [六项中文选型决策](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/decisions/README.md)
+
+使用 Node.js 18 或更新版，在仓库根目录运行 `node examples/run.cjs`。可单独检查 [Shopify 拆单](examples/shopify-events/README.md)、[CRM 去重](examples/crm-upsert/README.md)和[入站成本](examples/quote-replay/README.md)。使用虚构输入，不连接账号，不发送消息。
 
 ## 使用指南与选型目录
 

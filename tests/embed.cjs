@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const site=require('../site')
-const read=path=>fs.readFileSync(path,'utf8')
+const read=path=>fs.readFileSync(path,'utf8').replaceAll(/\r\n/g,'\n')
 assert.match(read('embed/index.html'),/name="robots" content="noindex"/)
 assert.ok(!read('sitemap.xml').includes('/embed/'))
 for(const [l,file] of ['README.md','README.zh-CN.md','README.zh-TW.md'].entries()){

@@ -21,3 +21,5 @@
 - [实现代码](../core.js) · `template → rendered`
 - [选型依据：Shopify 怎么接 WhatsApp API？订单通知、弃购挽回与多人客服选型](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/research/integrations/shopify-whatsapp/index.md)
 - [相关资源](../awesome-whatsapp-tools/README.md) · 示例为测试输入，使用客户资料前先脱敏。
+
+延伸测试 · [Shopify 付款拦截与拆包去重](../examples/shopify-events/README.md)

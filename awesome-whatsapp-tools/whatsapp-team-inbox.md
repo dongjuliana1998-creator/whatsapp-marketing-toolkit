@@ -15,3 +15,7 @@
 安排主管、原负责人、新负责人和未参与者分别登录。转派后重开旧链接，再按客户号码搜索。只要一处越权可读，就先修正权限再扩容。
 
 [跨境客服团队人数计算器](../docs/customer-support-staffing-calculator.md) · [在线试算或预览](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/customer-support-staffing-calculator/) · [进一步比较](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/research/marketing/broadcast-shared-inbox/index.md)
+
+延伸测试 · [多号码分配与夜班兜底](../examples/number-routing/README.md)
+
+延伸测试 · [会话与档案权限差异检查](../examples/visibility-audit/README.md)

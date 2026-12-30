@@ -21,3 +21,5 @@
 - [实现代码](../planners.js) · `planners.run(1, inputs, 1)`
 - [选型依据：WhatsApp 官方 BSP 服务商对比与推荐](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/research/whatsapp-api/bsp-providers/index.md)
 - [相关资源](../awesome-whatsapp-tools/README.md) · 示例为测试输入，使用客户资料前先脱敏。
+
+延伸测试 · [BSP 入站回复增长与总成本](../examples/quote-replay/README.md)

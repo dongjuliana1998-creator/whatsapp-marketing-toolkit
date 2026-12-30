@@ -21,3 +21,5 @@
 - [实现代码](../planners.js) · `planners.run(2, inputs, 1)`
 - [选型依据：WhatsApp 广告转化回传工具怎么选？Meta 线索、订单与付款事件对账](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/research/integrations/whatsapp-conversion-tools/index.md)
 - [相关资源](../awesome-whatsapp-tools/README.md) · 示例为测试输入，使用客户资料前先脱敏。
+
+延伸测试 · [双广告入口与订单去重](../examples/ad-attribution/README.md)

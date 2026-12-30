@@ -16,3 +16,5 @@
 用没有邮箱的同一买家连续咨询两次，再把第一次事件重放。目标为一个联系人、两条有效消息。若还需 CRM 内回复，额外验证出站和失败回执。
 
 [WhatsApp Webhook 可视化解析器](../docs/whatsapp-webhook-parser.md) · [在线试算或预览](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-cn/tools/whatsapp-webhook-parser/) · [进一步比较](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/research/integrations/facebook-tiktok-whatsapp/index.md)
+
+延伸测试 · [CRM 建档与跨品牌去重](../examples/crm-upsert/README.md)

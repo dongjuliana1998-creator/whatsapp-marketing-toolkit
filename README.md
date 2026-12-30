@@ -2,9 +2,15 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[Open the toolkit online](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/)** · **[Download the free toolkit](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.5 · [MIT](LICENSE)
+**[Open the toolkit online](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/)** · **[Download the free toolkit](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.6 · [MIT](LICENSE)
 
 Clean a phone list, create WhatsApp links and QR codes, compare BSP quotes and measure ad ROI. All 16 tools run in a browser without a login, API key or installation.
+
+## Run 10 offline integration examples
+
+[Source, synthetic input and expected output](examples/README.md) · [English decision studies](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/blob/main/en/index.md)
+
+Run `node examples/run.cjs` with Node.js 18+ from the repository root. Start with [Shopify split shipments](examples/shopify-events/README.md), [CRM duplicates](examples/crm-upsert/README.md) or [BSP price sensitivity](examples/quote-replay/README.md). No credentials or live sends.
 
 ## Guides and product directory · Chinese
 

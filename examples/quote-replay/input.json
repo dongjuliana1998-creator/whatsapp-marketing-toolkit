@@ -1,0 +1,13 @@
+{
+  "fixedA": 13500,
+  "fixedB": 5000,
+  "per100B": 50,
+  "perDelivery": 4,
+  "outbound": 12000,
+  "billable": 11000,
+  "replies": [
+    2000,
+    5000,
+    8000
+  ]
+}
