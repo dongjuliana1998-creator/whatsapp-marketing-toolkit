@@ -31,6 +31,7 @@ ${body}
     urls.push(site.url(l,i))
   }
 }
+urls.push(site.url(0,-1)+'inspector/')
 fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(x=>'  <url><loc>'+x+'</loc></url>').join('\n')+'\n</urlset>\n')
 fs.writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site.url(0,-1)+'sitemap.xml\n')
 console.log(urls.length,'pages built')

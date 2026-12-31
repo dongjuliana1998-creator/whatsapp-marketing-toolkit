@@ -2,9 +2,11 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[Open the toolkit online](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/)** · **[Download the free toolkit](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.6 · [MIT](LICENSE)
+**[Open the toolkit online](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/)** · **[Download the free toolkit](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V2.0 · [MIT](LICENSE)
 
 Clean a phone list, create WhatsApp links and QR codes, compare BSP quotes and measure ad ROI. All 16 tools run in a browser without a login, API key or installation.
+
+**WhatsApp Webhook Inspector** · [Inspect a sample](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/inspector/) · [Node / Docker](inspector/README.md) · [Field map & errors](inspector/reference.md) · [10 providers × 20 fields](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/tree/main/datasets/whatsapp-bsp-comparison)
 
 ## Run 10 offline integration examples
 

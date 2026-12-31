@@ -2,9 +2,11 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**[線上開啟工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/)** · **[免費下載 16 款工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V1.6 · [MIT 授權](LICENSE)
+**[線上開啟工具箱](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/zh-tw/)** · **[免費下載 16 款工具](https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/archive/refs/heads/main.zip)** · V2.0 · [MIT 授權](LICENSE)
 
 外貿與跨境電商團隊可用這套工具清理 Excel 號碼、建立 WhatsApp 對話連結與 QR Code、比較 BSP 報價、安排跨時區群發，並評估廣告 ROI。16 款工具都能離線使用，免註冊、免安裝，也不需要 API 金鑰。
+
+**WhatsApp Webhook Inspector** · [檢查回執與廣告來源](https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/inspector/) · [Node / Docker](inspector/README.md) · [Field map & errors](inspector/reference.md) · [10 providers × 20 fields](https://github.com/dongjuliana1998-creator/cross-border-messaging-guide/tree/main/datasets/whatsapp-bsp-comparison)
 
 ## 10 組可執行的 WhatsApp 整合範例
 

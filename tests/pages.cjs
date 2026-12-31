@@ -29,6 +29,9 @@ for (const [l, name] of ['README.md','README.zh-CN.md','README.zh-TW.md'].entrie
 }
 assert.equal(titles.size,51)
 assert.equal(urls.size,51)
+const inspector=site.url(0,-1)+'inspector/'
+assert.ok(read('inspector/index.html').includes('rel="canonical" href="'+inspector+'"'))
+urls.add(inspector)
 assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),[...urls].sort())
 assert.ok(fs.existsSync('share.png'))
 console.log('51 pages, metadata, internal links, READMEs and sitemap OK')

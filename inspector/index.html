@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp Webhook Inspector · 消息回执与广告来源检查</title>
+<link rel="canonical" href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/inspector/">
+<link rel="stylesheet" href="style.css">
+<main><nav><a href="https://dongjuliana1998-creator.github.io/whatsapp-marketing-toolkit/">Message Kit</a> / Developer tools</nav>
+<h1>WhatsApp Webhook Inspector</h1>
+<p>检查 WhatsApp 回执顺序、重复通知、失败代码和广告字段是否存在。不会显示消息正文、手机号或广告 ID。</p>
+<section><h2 id="mode">Local JSON · 浏览器本地解析</h2>
+<label for="input">Meta Cloud API / SaleSmartly 客户事件 / 8x8 referral 片段。仅粘贴脱敏 JSON，勿输入密钥。在线版不接收回调、不验签。</label>
+<textarea spellcheck="false" autocomplete="off" id="input" placeholder="Paste sanitized JSON here"></textarea>
+<button id="sample">示例 Sample</button> <button id="run">解析 Inspect</button> <button id="clear">清空 Clear</button>
+<p id="notice" role="status"></p></section>
+<section><h2>Timeline · 时间线</h2><p id="count"></p>
+<div><table><thead><tr><th>到达序</th><th>UTC</th><th>平台</th><th>事件</th><th>来源 ID</th><th>点击 ID</th><th>错误</th></tr></thead><tbody></tbody></table></div>
+<p>✓ 表示字段存在，— 表示未读到。缺失不能证明自然进线。不同消息的状态不能串成一条漏斗。</p>
+<button id="save" disabled>导出脱敏 JSON</button></section>
+<p>Need live callbacks? <a href="https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/tree/main/inspector">Node / Docker 自托管指南</a> · <a href="https://github.com/dongjuliana1998-creator/whatsapp-marketing-toolkit/blob/main/inspector/reference.md">字段与错误码</a> · <a href="https://dongjuliana1998-creator.github.io/cross-border-messaging-guide/docs/ad-attribution.html">广告归因研究</a></p>
+</main><script src="parser.js"></script><script src="ui.js"></script></html>
